@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone', // for the Docker image on Contabo
   reactStrictMode: true,
   async headers() {
     return [
