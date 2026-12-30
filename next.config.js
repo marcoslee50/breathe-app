@@ -4,6 +4,8 @@ const nextConfig = {
   reactStrictMode: true,
   async headers() {
     return [
+      // Test addresses stay out of Google.
+      { source: '/:path*', has: [{ type: 'host', value: '(.*)\\.wirralgardenproperty\\.co\\.uk' }], headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
       {
         // Service worker must be served from root with correct scope
         source: '/sw.js',
